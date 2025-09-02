@@ -1,12 +1,10 @@
-FROM node:20-bullseye
-
+﻿FROM node:20-slim
 RUN apt-get update && apt-get install -y ffmpeg && rm -rf /var/lib/apt/lists/*
-
 WORKDIR /app
-COPY package.json ./
-RUN npm install --omit=dev
-
+COPY package*.json pnpm-lock.yaml* ./
+RUN corepack enable && corepack prepare pnpm@9.12.0 --activate && pnpm i --frozen-lockfile
 COPY . .
-
-EXPOSE 8080
-CMD ["npm","start"]
+ENV NODE_ENV=production
+ENV PORT=8081
+EXPOSE 8081
+CMD ["pnpm","start"]
