@@ -5,3 +5,9 @@
 .env
 .env.*
 storage/
+.env
+.env.*
+storage/
+.env
+.env.*
+storage/
